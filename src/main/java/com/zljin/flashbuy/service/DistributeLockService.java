@@ -45,22 +45,20 @@ public class DistributeLockService {
             lockRepository.save(lock);
 
             // 获取锁成功后记录
-            if (owner != null) {
-                locks.put(lockName, owner);
-            }
+            locks.put(lockName, owner);
             return owner; //成功获取锁
-        } catch (Exception e) {
+        } catch (DataIntegrityViolationException e) {
             //只处理唯一约束异常
-            if (e instanceof DataIntegrityViolationException) {
-                DistributedLock existing = lockRepository.findByLockName(lockName).orElse(null);
-                if (existing != null && existing.getExpireTime().isBefore(LocalDateTime.now())) {
-                    existing.setOwner(owner);
-                    existing.setExpireTime(expireTime);
-                    lockRepository.save(existing);
-                    return owner;
-                }
+            DistributedLock existing = lockRepository.findByLockName(lockName).orElse(null);
+            if (existing != null && existing.getExpireTime().isBefore(LocalDateTime.now())) {
+                existing.setOwner(owner);
+                existing.setExpireTime(expireTime);
+                lockRepository.save(existing);
+                // 获取锁成功后记录
+                locks.put(lockName, owner);
+                return owner;
             }
-            throw e;
+            return null; // 锁被占用且未过期
         }
     }
 
@@ -77,6 +75,20 @@ public class DistributeLockService {
             // 从线程本地存储中移除
             locks.remove(lockName);
         }
+    }
+
+    @Transactional(value = Transactional.TxType.REQUIRES_NEW)
+    public boolean renewLock(String lockName, String owner) {
+        Map<String, String> locks = threadLocks.get();
+        if (locks.containsKey(lockName) && locks.get(lockName).equals(owner)) {
+            DistributedLock lock = lockRepository.findByLockName(lockName).orElse(null);
+            if (lock != null && lock.getOwner().equals(owner)) {
+                lock.setExpireTime(LocalDateTime.now().plusSeconds(LOCK_TIMEOUT));
+                lockRepository.save(lock);
+                return true;
+            }
+        }
+        return false;
     }
 
 
