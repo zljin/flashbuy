@@ -6,12 +6,18 @@
         http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.9.xsd">
 
 
-    <include file="/db/202511/001-initial-schema.xml"/>
+<!--    <include file="/db/202511/001-initial-schema.xml"/>-->
 
-    <changeSet id="R_2025_1123" author="zljin">
-        <tagDatabase tag="R_2025_1123"/>
+<!--    <changeSet id="R_2025_1123" author="zljin">-->
+<!--        <tagDatabase tag="R_2025_1123"/>-->
+<!--    </changeSet>-->
+
+<!--    <include file="/db/202511/002-initial-data.xml"/>-->
+
+    <changeSet id="R_2026_0330" author="zljin">
+        <tagDatabase tag="R_2026_0330"/>
     </changeSet>
 
-    <include file="/db/202511/002-initial-data.xml"/>
+    <include file="/db/202603/001-dl.xml"/>
 
 </databaseChangeLog>
