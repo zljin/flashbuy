@@ -3,13 +3,19 @@ package com.zljin.flashbuy.service;
 import com.zljin.flashbuy.domain.DistributedLock;
 import com.zljin.flashbuy.repository.DistributedLockRepository;
 import jakarta.transaction.Transactional;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.UUID;
 
 @Service
 public class DistributeLockService {
+
+    //添加防重入机制
+    private final ThreadLocal<Map<String, String>> threadLocks = ThreadLocal.withInitial(HashMap::new);
 
     private final DistributedLockRepository lockRepository;
 
@@ -21,33 +27,56 @@ public class DistributeLockService {
 
     @Transactional(value = Transactional.TxType.REQUIRES_NEW)
     public String tryLock(String lockName) {
+
+        // 检查当前线程是否已持有该锁
+        Map<String, String> locks = threadLocks.get();
+        if (locks.containsKey(lockName)) {
+            return locks.get(lockName); // 直接返回已持有的锁
+        }
+
         String owner = UUID.randomUUID().toString();
         LocalDateTime expireTime = LocalDateTime.now().plusSeconds(LOCK_TIMEOUT);
-        DistributedLock lock = new DistributedLock();
-        lock.setLockName(lockName);
-        lock.setOwner(owner);
-        lock.setExpireTime(expireTime);
 
         try {
+            DistributedLock lock = new DistributedLock();
+            lock.setLockName(lockName);
+            lock.setOwner(owner);
+            lock.setExpireTime(expireTime);
             lockRepository.save(lock);
-        } catch (Exception e) {
-            DistributedLock existing = lockRepository.findByLockName(lockName).orElse(null);
-            if (existing != null && existing.getExpireTime().isBefore(LocalDateTime.now())) {
-                existing.setOwner(owner);
-                existing.setExpireTime(expireTime);
-                lockRepository.save(existing);
+
+            // 获取锁成功后记录
+            if (owner != null) {
+                locks.put(lockName, owner);
             }
+            return owner; //成功获取锁
+        } catch (Exception e) {
+            //只处理唯一约束异常
+            if (e instanceof DataIntegrityViolationException) {
+                DistributedLock existing = lockRepository.findByLockName(lockName).orElse(null);
+                if (existing != null && existing.getExpireTime().isBefore(LocalDateTime.now())) {
+                    existing.setOwner(owner);
+                    existing.setExpireTime(expireTime);
+                    lockRepository.save(existing);
+                    return owner;
+                }
+            }
+            throw e;
         }
-        return owner;
     }
 
     @Transactional(value = Transactional.TxType.REQUIRES_NEW)
     public void unlock(String lockName, String owner) {
-        lockRepository.findByLockName(lockName).ifPresent(lock -> {
-            if (lock.getOwner().equals(owner)) {
-                lockRepository.delete(lock);
-            }
-        });
+        Map<String, String> locks = threadLocks.get();
+        if (locks.containsKey(lockName) && locks.get(lockName).equals(owner)) {
+            // 原有释放锁逻辑...
+            lockRepository.findByLockName(lockName).ifPresent(lock -> {
+                if (lock.getOwner().equals(owner)) {
+                    lockRepository.delete(lock);
+                }
+            });
+            // 从线程本地存储中移除
+            locks.remove(lockName);
+        }
     }
 
 

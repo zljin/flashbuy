@@ -16,18 +16,18 @@ public class PollingTask {
     private DistributeLockService lockService;
 
 
-    @Scheduled(fixedDelay = 15000) // 1分钟
+    @Scheduled(fixedDelay = 15000) //
     public void doPolling() {
         String lockName = "my_task_lock";
         String owner = lockService.tryLock(lockName); // 锁超时60秒，足够业务执行
         if (owner != null) {
             try {
-                System.out.println("获得锁，执行业务...");
+                log.info("获得锁，执行业务...");
             } finally {
                 lockService.unlock(lockName, owner);
             }
         } else {
-            System.out.println("未获得锁，跳过本次执行");
+            log.info("未获得锁，跳过本次执行");
         }
     }
 }
