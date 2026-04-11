@@ -7,25 +7,18 @@ meta:
   modified: 1775907125209
   description: ""
 collection:
-  - name: other
-    meta:
-      id: fld_06796afaf9d54ad695c1530e9d1b2c11
-      created: 1775907309899
-      modified: 1775907441402
-      sortKey: -1775907309899
-      description: ""
   - name: flashbuy
     meta:
-      id: fld_8fffea5d5c054d6c8511b376cba2dcc6
+      id: fld_b690c0288f3043e7a8a0ede65cde5e1c
       created: 1775907422711
-      modified: 1775908897223
+      modified: 1775910345121
       sortKey: -1775907420872
       description: ""
     children:
       - url: http://localhost:8090/user/register
         name: 注册
         meta:
-          id: req_624bea077f344dba92f8c1fee1666109
+          id: req_11d3dae890354b4caa25d5fd02bb6bb8
           created: 1775907422712
           modified: 1775907422712
           isPrivate: false
@@ -117,7 +110,7 @@ collection:
       - url: http://localhost:8090/user/get-otp
         name: 发短信
         meta:
-          id: req_76fe0a12d9e741a7a0c8d406e43d2f0c
+          id: req_506c18d58d85422299f614ac13ddd6a0
           created: 1775907422712
           modified: 1775907422712
           isPrivate: false
@@ -160,10 +153,92 @@ collection:
             send: true
             store: true
           rebuildPath: true
+      - url: http://localhost:8090/user/login
+        name: 登录
+        meta:
+          id: req_b4318068eaf5479eabfe12dcccdba9e3
+          created: 1775907422713
+          modified: 1775907422713
+          isPrivate: false
+          description: >-
+            Generated from a curl request: 
+
+            curl 'http://localhost:8090/user/register' \
+              -H 'Accept: */*' \
+              -H 'Accept-Language: zh-CN,zh;q=0.9' \
+              -H 'Cache-Control: no-cache' \
+              -H 'Connection: keep-alive' \
+              -H 'Content-Type: application/json' \
+              -H 'Cookie: jenkins-timestamper-offset=-28800000' \
+              -H 'Origin: http://localhost:8090' \
+              -H 'Pragma: no-cache' \
+              -H 'Referer: http://localhost:8090/swagger-ui.html' \
+              -H 'Sec-Fetch-Dest: empty' \
+              -H 'Sec-Fetch-Mode: cors' \
+              -H 'Sec-Fetch-Site: same-origin' \
+              -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Safari/537.36' \
+              -H 'sec-ch-ua: \"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"' \
+              -H 'sec-ch-ua-mobile: ?0' \
+              -H 'sec-ch-ua-platform: \"Windows\"' \
+              --data-raw $'{\n  \"otpCode\": \"204009\",\n  \"name\": \"mao\",\n  \"gender\": \"Man\",\n  \"age\": 20,\n  \"telphone\": \"12345565678\",\n  \"password\": \"123456\",\n  \"email\": \"2668452396@qq.com\"\n}' \
+              --compressed
+          sortKey: -1775907420869
+        method: POST
+        body:
+          mimeType: text/plain
+          text: "{\r
+
+            \  \"account\": \"464480515@qq.com\",\r
+
+            \  \"password\": \"123456\"\r
+
+            }"
+        headers:
+          - name: Accept
+            value: "*/*"
+          - name: Accept-Language
+            value: zh-CN,zh;q=0.9
+          - name: Cache-Control
+            value: no-cache
+          - name: Connection
+            value: keep-alive
+          - name: Content-Type
+            value: application/json
+          - name: Cookie
+            value: jenkins-timestamper-offset=-28800000
+          - name: Origin
+            value: http://localhost:8090
+          - name: Pragma
+            value: no-cache
+          - name: Referer
+            value: http://localhost:8090/swagger-ui.html
+          - name: Sec-Fetch-Dest
+            value: empty
+          - name: Sec-Fetch-Mode
+            value: cors
+          - name: Sec-Fetch-Site
+            value: same-origin
+          - name: User-Agent
+            value: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like
+              Gecko) Chrome/113.0.0.0 Safari/537.36
+          - name: sec-ch-ua
+            value: '"Google Chrome";v="113", "Chromium";v="113", "Not-A.Brand";v="24"'
+          - name: sec-ch-ua-mobile
+            value: ?0
+          - name: sec-ch-ua-platform
+            value: '"Windows"'
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
       - url: http://localhost:8090/item/create
         name: 创建商品库存
         meta:
-          id: req_d41ae4be7a0246a3a82e7cf0c8611d79
+          id: req_bf0d2970bad0477db23e03eb5a232b11
           created: 1775907422713
           modified: 1775908907527
           isPrivate: false
@@ -266,92 +341,10 @@ collection:
             send: true
             store: true
           rebuildPath: true
-      - url: http://localhost:8090/user/login
-        name: 登录
-        meta:
-          id: req_edb87992f20044348a7d7dfd9d4dd427
-          created: 1775907422713
-          modified: 1775907422713
-          isPrivate: false
-          description: >-
-            Generated from a curl request: 
-
-            curl 'http://localhost:8090/user/register' \
-              -H 'Accept: */*' \
-              -H 'Accept-Language: zh-CN,zh;q=0.9' \
-              -H 'Cache-Control: no-cache' \
-              -H 'Connection: keep-alive' \
-              -H 'Content-Type: application/json' \
-              -H 'Cookie: jenkins-timestamper-offset=-28800000' \
-              -H 'Origin: http://localhost:8090' \
-              -H 'Pragma: no-cache' \
-              -H 'Referer: http://localhost:8090/swagger-ui.html' \
-              -H 'Sec-Fetch-Dest: empty' \
-              -H 'Sec-Fetch-Mode: cors' \
-              -H 'Sec-Fetch-Site: same-origin' \
-              -H 'User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.0.0 Safari/537.36' \
-              -H 'sec-ch-ua: \"Google Chrome\";v=\"113\", \"Chromium\";v=\"113\", \"Not-A.Brand\";v=\"24\"' \
-              -H 'sec-ch-ua-mobile: ?0' \
-              -H 'sec-ch-ua-platform: \"Windows\"' \
-              --data-raw $'{\n  \"otpCode\": \"204009\",\n  \"name\": \"mao\",\n  \"gender\": \"Man\",\n  \"age\": 20,\n  \"telphone\": \"12345565678\",\n  \"password\": \"123456\",\n  \"email\": \"2668452396@qq.com\"\n}' \
-              --compressed
-          sortKey: -1775907420869
-        method: POST
-        body:
-          mimeType: text/plain
-          text: "{\r
-
-            \  \"account\": \"464480515@qq.com\",\r
-
-            \  \"password\": \"123456\"\r
-
-            }"
-        headers:
-          - name: Accept
-            value: "*/*"
-          - name: Accept-Language
-            value: zh-CN,zh;q=0.9
-          - name: Cache-Control
-            value: no-cache
-          - name: Connection
-            value: keep-alive
-          - name: Content-Type
-            value: application/json
-          - name: Cookie
-            value: jenkins-timestamper-offset=-28800000
-          - name: Origin
-            value: http://localhost:8090
-          - name: Pragma
-            value: no-cache
-          - name: Referer
-            value: http://localhost:8090/swagger-ui.html
-          - name: Sec-Fetch-Dest
-            value: empty
-          - name: Sec-Fetch-Mode
-            value: cors
-          - name: Sec-Fetch-Site
-            value: same-origin
-          - name: User-Agent
-            value: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like
-              Gecko) Chrome/113.0.0.0 Safari/537.36
-          - name: sec-ch-ua
-            value: '"Google Chrome";v="113", "Chromium";v="113", "Not-A.Brand";v="24"'
-          - name: sec-ch-ua-mobile
-            value: ?0
-          - name: sec-ch-ua-platform
-            value: '"Windows"'
-        settings:
-          renderRequestBody: true
-          encodeUrl: true
-          followRedirects: global
-          cookies:
-            send: true
-            store: true
-          rebuildPath: true
       - url: http://localhost:8090/item/getPage
         name: 获取商品信息
         meta:
-          id: req_870b8352885d47fc8179b22b74b6336d
+          id: req_b02ebcaecce24e64974a4bc5edd151ed
           created: 1775907422714
           modified: 1775908896054
           isPrivate: false
@@ -437,7 +430,7 @@ collection:
       - url: http://localhost:8090/order/create
         name: 创建订单
         meta:
-          id: req_f81d4aad4c1a4d97b7b6e95d3697b40f
+          id: req_e0a2663fb3e249df9df1039fcdc3df96
           created: 1775907422714
           modified: 1775908914345
           isPrivate: false
@@ -543,26 +536,90 @@ collection:
             send: true
             store: true
           rebuildPath: true
+      - url: http://localhost:8090/export/items/excel
+        name: 导出excel
+        meta:
+          id: req_bea7932ac7f54d67956d3a7f17e1fd5f
+          created: 1775910019664
+          modified: 1775910147867
+          isPrivate: false
+          description: ""
+          sortKey: -1775907420971
+        method: POST
+        headers:
+          - name: Accept
+            value: "*/*"
+          - name: Accept-Language
+            value: zh-CN,zh;q=0.9
+          - name: Connection
+            value: keep-alive
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like
+              Gecko) Chrome/113.0.0.0 Safari/537.36
+          - name: Authorization
+            value: "{{e2etoken}}"
+        scripts:
+          preRequest: >
+            //构造一个登录请求
+
+            const loginRequest = {
+                url: 'http://localhost:8090/user/login',
+                method: "POST",
+                header: {
+                    'Content-Type': 'application/json'
+                },
+                body: {
+                    mode: 'raw',
+                    raw: JSON.stringify({
+                        "account": "464480515@qq.com",
+                        "password": "123456"
+                    })
+                }
+            };
+
+
+            insomnia.sendRequest(loginRequest,function(err,res){
+                console.log(res.json().data.token); insomnia.environment.set("e2etoken",res.json().data.token);
+            })
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
 cookieJar:
   name: Default Jar
   meta:
     id: jar_99d30891da4bdcebc63947a8fc17f076de878684
     created: 1775907147101
-    modified: 1775908897222
+    modified: 1775910345118
 environments:
   name: Base Environment
   meta:
     id: env_99d30891da4bdcebc63947a8fc17f076de878684
     created: 1775907147099
-    modified: 1775908897223
+    modified: 1775910345121
     isPrivate: false
   subEnvironments:
     - name: dev env
       meta:
-        id: env_65ced2423e33442497ae07d20acc5d4d
+        id: env_076d8bf298dd4d72b24d64ccca89eebf
         created: 1775908230212
         modified: 1775908897222
         isPrivate: false
         sortKey: 1775908230212
       data:
         e2etoken: eyJhbGciOiJIUzI1NiJ9.eyJ1c2VySWQiOiI3NTM1YWZlNDRmN2UxNTRmZWRjYjQxYzc0NTQ1OTkxZiIsInN1YiI6IjQ2NDQ4MDUxNUBxcS5jb20iLCJpYXQiOjE3NzU5MDg4OTcsImV4cCI6MTc3NTkxMDY5N30.If-NU--b9XjPvvcGm0MvyqhAPI2bVmh1F0YruqUxjfU
+    - name: dev env
+      meta:
+        id: env_65ced2423e33442497ae07d20acc5d4d
+        created: 1775908230212
+        modified: 1775910345120
+        isPrivate: false
+        sortKey: 1775908230212
+      data:
+        e2etoken: eyJhbGciOiJIUzI1NiJ9.eyJ1c2VySWQiOiI3NTM1YWZlNDRmN2UxNTRmZWRjYjQxYzc0NTQ1OTkxZiIsInN1YiI6IjQ2NDQ4MDUxNUBxcS5jb20iLCJpYXQiOjE3NzU5MTAzNDUsImV4cCI6MTc3NTkxMjE0NX0.EJqWMRbzhn5XA9cZRtsDewZWoEV6JArCywihDQN6ThY
